@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14100d">
+<title>MAIDO 마이도 · Menu / メニュー / 菜单</title>
+<meta name="description" content="제주 연동 이자카야 마이도(MAIDO) 다국어 메뉴 · Izakaya MAIDO in Jeju — English, 日本語, 中文, 한국어">
+<meta property="og:title" content="MAIDO 마이도 · Menu">
+<meta property="og:description" content="Charcoal, sashimi & drinks — Izakaya MAIDO, Jeju Yeondong">
+<meta property="og:image" content="images/prawn-sashimi.webp">
+<style>
+:root{
+  --bg:#14100d; --bg-deep:#0a0908; --panel:#1c1712;
+  --gold:#c8a054; --gold-bright:#eecf82; --gold-dim:#8f7239;
+  --text:#f8f2e8; --sub:#c4b29c; --faint:#8e7c68;
+  --hair:rgba(200,160,84,.22);
+  --top:54px; --chips:46px;
+  --serif:"Noto Serif KR","Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",Georgia,"Times New Roman",serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans JP","Hiragino Sans","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);
+  font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+  background-image:
+    radial-gradient(120% 60% at 50% -10%, rgba(146,96,44,.42) 0%, rgba(146,96,44,0) 62%),
+    linear-gradient(180deg,#1b1510 0%,#14100d 42%,#0a0908 100%);
+  background-attachment:fixed;
+}
+img{display:block;max-width:100%}
+a{color:var(--gold-bright);text-decoration:none}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:40;height:var(--top);
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:0 12px;
+  background:rgba(14,11,9,.92);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--hair);
+}
+.brand{display:flex;align-items:baseline;gap:7px;min-width:0}
+.brand .m{font-family:var(--serif);font-size:17px;letter-spacing:3.2px;color:var(--gold-bright);white-space:nowrap}
+.brand .k{font-size:11px;letter-spacing:1.6px;color:var(--faint);white-space:nowrap}
+.langs{display:flex;gap:4px;flex:0 0 auto}
+.langs button{
+  font-family:var(--sans);font-size:11.5px;line-height:1;letter-spacing:.2px;
+  color:var(--sub);background:transparent;border:1px solid var(--hair);
+  border-radius:999px;padding:7px 8px;cursor:pointer;min-width:34px;
+  transition:color .15s,background .15s,border-color .15s;
+}
+.langs button[aria-pressed="true"]{
+  color:#20180c;background:var(--gold-bright);border-color:var(--gold-bright);font-weight:700;
+}
+
+/* ---------- hero ---------- */
+.hero{text-align:center;padding:26px 20px 6px}
+.hero .eyebrow{font-size:10.5px;letter-spacing:3.4px;color:var(--faint);text-transform:uppercase}
+.hero h1{
+  font-family:var(--serif);font-weight:400;margin:10px 0 6px;
+  font-size:44px;letter-spacing:11px;text-indent:11px;
+  color:var(--gold-bright);text-shadow:0 0 26px rgba(200,160,84,.24);
+}
+.hero .sub{font-size:12px;letter-spacing:2.4px;color:var(--gold);opacity:.9}
+.rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;max-width:230px;color:var(--gold-dim)}
+.rule::before,.rule::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.rule span{font-size:11px;color:var(--gold-dim);letter-spacing:.5px}
+.tagline{margin:16px auto 0;max-width:340px;font-size:13.5px;line-height:1.65;color:var(--sub)}
+
+/* ---------- signature cards ---------- */
+.signature{padding:22px 0 4px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;padding:0 18px 12px}
+.sec-head h2{
+  font-family:var(--serif);font-weight:400;margin:0;font-size:20px;letter-spacing:2.4px;color:var(--gold-bright);
+  display:flex;align-items:center;gap:8px;
+}
+.sec-head h2::before{content:"";width:4px;height:16px;background:var(--gold);border-radius:1px}
+.sec-head .hint{font-size:11px;color:var(--faint);letter-spacing:.6px}
+.rail{
+  display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding:0 18px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+.rail::-webkit-scrollbar{display:none}
+.card{
+  flex:0 0 auto;width:70vw;max-width:290px;scroll-snap-align:start;
+  background:linear-gradient(180deg,#221b14,#15110d);
+  border:1px solid var(--hair);border-radius:14px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(0,0,0,.35);
+}
+.card .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:#0e0b08}
+.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 40%,rgba(10,8,6,.55))}
+.card .badge{position:absolute;left:10px;top:10px;z-index:2}
+.card .body{padding:11px 13px 14px}
+.card .nm{font-size:15.5px;font-weight:600;letter-spacing:.2px;line-height:1.35}
+.card .kr{margin-top:3px;font-size:11.5px;color:var(--faint);letter-spacing:.3px}
+.card .pr{margin-top:9px;font-family:var(--serif);font-size:17px;color:var(--gold-bright);letter-spacing:.8px}
+.card .ds{margin-top:7px;font-size:11.5px;line-height:1.55;color:var(--sub)}
+
+.badge{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:10px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;
+  padding:3px 7px;border-radius:4px;line-height:1.2;
+}
+.badge.star{background:var(--gold-bright);color:#20180c}
+.badge.best{background:rgba(200,160,84,.14);color:var(--gold-bright);border:1px solid var(--gold-dim)}
+
+/* ---------- category chips ---------- */
+.chips{
+  position:sticky;top:var(--top);z-index:35;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  padding:9px 14px;margin-top:10px;
+  background:rgba(14,11,9,.94);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid rgba(200,160,84,.12);border-bottom:1px solid rgba(200,160,84,.18);
+}
+.chips::-webkit-scrollbar{display:none}
+.chips a{
+  flex:0 0 auto;font-size:12.5px;color:var(--sub);white-space:nowrap;
+  border:1px solid var(--hair);border-radius:999px;padding:6px 13px;
+  background:rgba(255,255,255,.02);transition:color .15s,background .15s,border-color .15s;
+}
+.chips a.on{color:#20180c;background:var(--gold-bright);border-color:var(--gold-bright);font-weight:700}
+
+/* ---------- menu sections ---------- */
+.menu{padding:6px 0 10px}
+section.cat{padding:26px 0 4px;scroll-margin-top:calc(var(--top) + var(--chips) + 8px)}
+.cat-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 18px 4px}
+.cat-head h3{
+  font-family:var(--serif);font-weight:400;margin:0;font-size:22px;letter-spacing:1.6px;color:var(--gold-bright);
+}
+.cat-head .k{font-size:11.5px;color:var(--faint);letter-spacing:.4px;text-align:right}
+.cat-head .k .n{display:block;font-size:10px;color:#6f6050;letter-spacing:1.4px}
+.divider{height:1px;margin:10px 18px 2px;background:linear-gradient(90deg,var(--gold-dim),rgba(200,160,84,.12) 60%,transparent)}
+ul.items{list-style:none;margin:0;padding:0 18px}
+ul.items li{
+  display:grid;grid-template-columns:1fr auto;gap:4px 12px;
+  padding:13px 0;border-bottom:1px solid rgba(200,160,84,.10);
+}
+ul.items li:last-child{border-bottom:0}
+.item-main{min-width:0}
+.item-name{font-size:15px;font-weight:600;letter-spacing:.15px;line-height:1.35;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.item-kr{font-size:11.5px;color:var(--faint);margin-top:3px;letter-spacing:.2px}
+.item-desc{font-size:12px;line-height:1.6;color:var(--sub);margin-top:6px}
+.price{
+  font-family:var(--serif);font-size:15.5px;color:var(--gold-bright);
+  letter-spacing:.6px;white-space:nowrap;align-self:start;padding-top:1px;
+}
+.price small{font-size:10.5px;color:var(--gold-dim);margin-right:2px}
+.thumb{grid-column:2;grid-row:1;width:52px;height:52px;border-radius:9px;object-fit:cover;border:1px solid var(--hair);align-self:center}
+li.has-thumb{grid-template-columns:1fr auto auto}
+li.has-thumb .price{grid-column:2}
+li.has-thumb .thumb{grid-column:3}
+
+/* ---------- visit ---------- */
+.visit{margin:30px 14px 0;padding:20px 18px 22px;border:1px solid var(--hair);border-radius:16px;
+  background:linear-gradient(180deg,rgba(34,27,20,.85),rgba(16,13,10,.85))}
+.visit h2{font-family:var(--serif);font-weight:400;margin:0 0 14px;font-size:19px;letter-spacing:2px;color:var(--gold-bright)}
+.visit dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font-size:13px}
+.visit dt{color:var(--faint);letter-spacing:.5px;white-space:nowrap}
+.visit dd{margin:0;color:var(--text);line-height:1.5}
+.visit dd .sm{display:block;font-size:11px;color:var(--faint);margin-top:2px;letter-spacing:.2px}
+.note{margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(200,160,84,.14);font-size:11.5px;line-height:1.65;color:var(--sub)}
+.note strong{color:var(--gold);font-weight:600}
+.point{margin-top:10px;font-size:11.5px;color:var(--faint);letter-spacing:.2px}
+
+footer{text-align:center;padding:26px 20px 40px;color:#5f5346;font-size:10.5px;letter-spacing:2px}
+footer .mark{font-family:var(--serif);font-size:13px;letter-spacing:4px;color:var(--gold-dim);margin-bottom:8px}
+@media (min-width:620px){
+  .rail{padding-left:18px;padding-right:18px}
+  .card{width:280px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand"><span class="m">MAIDO</span><span class="k" id="brandKr">마이도</span></div>
+  <nav class="langs" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="ja">日本語</button>
+    <button type="button" data-lang="zh">中文</button>
+    <button type="button" data-lang="ko">한국어</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <div class="eyebrow">IZAKAYA · JEJU YEONDONG</div>
+  <h1>MAIDO</h1>
+  <div class="sub" id="heroSub">마이도 · まいど · 每度</div>
+  <div class="rule"><span>★</span></div>
+  <p class="tagline" id="tagline"></p>
+</div>
+
+<div class="signature">
+  <div class="sec-head">
+    <h2 id="sigTitle"></h2>
+    <span class="hint" id="sigHint"></span>
+  </div>
+  <div class="rail" id="rail"></div>
+</div>
+
+<nav class="chips" id="chips" aria-label="Categories"></nav>
+
+<main class="menu" id="menu"></main>
+
+<div class="visit">
+  <h2 id="visitTitle"></h2>
+  <dl>
+    <dt id="dtHours"></dt><dd id="ddHours"></dd>
+    <dt id="dtClosed"></dt><dd id="ddClosed"></dd>
+    <dt id="dtAddr"></dt><dd id="ddAddr"></dd>
+    <dt id="dtTel"></dt><dd id="ddTel"></dd>
+  </dl>
+  <p class="note" id="note"></p>
+  <p class="point" id="point"></p>
+</div>
+
+<footer>
+  <div class="mark">MAIDO · 마이도</div>
+  <div>제주시 은남2길 35 1층 · 064-747-7972</div>
+  <div>© 2026 MAIDO</div>
+</footer>
+
+<script>
+/* =========================================================
+   데이터 — 2026-12-01 매장 POS(테이블오더) 사진으로 검증한 전체 51개 메뉴
+   k: 한국어 원명 · p: 가격(원) · e/ja/c: English / 日本語 / 中文 이름
+   b: 'star'(대표) | 'best'(인기) · img: 사진 · d: 4개 국어 한 줄 설명
+   ========================================================= */
+const CATS = [
+  {id:"sashimi", ko:"사시미 · 회", en:"Sashimi & Raw Fish", ja:"刺身・お造り", zh:"刺身 · 生鱼片"},
+  {id:"nabe",    ko:"탕 · 나베류", en:"Soups & Hot Pots", ja:"鍋・スープ", zh:"锅物 · 汤料理"},
+  {id:"fry",     ko:"튀김", en:"Fried", ja:"揚げ物", zh:"炸物"},
+  {id:"yakitori",ko:"야키토리 · 꼬치", en:"Yakitori & Skewers", ja:"焼き鳥・串焼き", zh:"炭火烤串"},
+  {id:"grill",   ko:"구이 · 일품요리", en:"Grilled & Small Plates", ja:"焼き物・一品料理", zh:"烤物 · 特色料理"},
+  {id:"meal",    ko:"식사 · 스시", en:"Rice & Sushi", ja:"食事・寿司", zh:"主食 · 寿司"}
+];
+
+const ITEMS = [
+/* ---------- 1. 사시미 · 회 (14) ---------- */
+{cat:"sashimi", k:"딱새우 사시미", p:36000, e:"Jeju Sweet Prawn Sashimi", ja:"済州 甘えびの刺身", c:"济州铁甲虾刺身", b:"star", img:"images/prawn-sashimi.webp",
+ d:{ko:"제주 바다의 딱새우를 그대로. 달고 쫀득한 살에 간장과 와사비를 살짝.",
+    en:"Jeju sweet prawns served raw — sweet, springy flesh with a little soy and wasabi.",
+    ja:"済州の海で獲れた甘えびをそのまま。甘く弾む身に醤油とわさびを少し。",
+    zh:"济州近海铁甲虾，肉质甜糯，配一点酱油与山葵。"}},
+{cat:"sashimi", k:"딱새우머리구이", p:3000, e:"Grilled Sweet Prawn Heads", ja:"甘えびの頭焼き", c:"烤铁甲虾头"},
+{cat:"sashimi", k:"시메사바", p:28000, e:"Shime Saba (Cured Mackerel)", ja:"しめ鯖", c:"醋渍青花鱼", b:"best",
+ d:{ko:"제주산 고등어를 직접 절여 만든 시메사바. 기름진 살에 산미가 은은하게 배어 있습니다.",
+    en:"Local mackerel cured in-house — rich, oily flesh with a gentle vinegary edge.",
+    ja:"済州の鯖を自店で〆たしめ鯖。脂ののった身にほのかな酸味。",
+    zh:"选用济州青花鱼自家醋渍，鱼脂丰腴，酸味柔和。"}},
+{cat:"sashimi", k:"고등어 봉초밥", p:28000, e:"Mackerel Bousushi (Pressed Roll)", ja:"鯖の棒寿司", c:"青花鱼棒寿司", b:"best", img:"images/mackerel-sushi.webp",
+ d:{ko:"통고등어를 통째로 밥에 말아 김에 싸 먹는 봉초밥. 마이도에서 가장 많이 나가는 메뉴입니다.",
+    en:"Whole cured mackerel wrapped around sushi rice — our most-ordered dish, best eaten with seaweed.",
+    ja:"鯖を丸ごと酢飯に巻いた棒寿司。当店で一番よく出る一品、海苔で包んでどうぞ。",
+    zh:"整条醋渍青花鱼包裹醋饭，是本店最受欢迎的招牌，配海苔食用。"}},
+{cat:"sashimi", k:"고급참치스페샬", p:80000, e:"Premium Tuna Special", ja:"本まぐろ特上盛り", c:"高级金枪鱼拼盘"},
+{cat:"sashimi", k:"스페샬 모듬 사시미", p:68000, e:"Special Sashimi Platter", ja:"特上刺身盛り合わせ", c:"特别综合刺身拼盘"},
+{cat:"sashimi", k:"모듬 사시미", p:48000, e:"Sashimi Platter", ja:"刺身盛り合わせ", c:"综合刺身拼盘", b:"best",
+ d:{ko:"그날 들어온 생선을 골고루 담은 모둠. 처음 오셨다면 이 한 접시로 시작해 보세요.",
+    en:"A mixed plate of the day's fish — the easiest way to start if it's your first visit.",
+    ja:"その日に入った魚を盛り合わせた一皿。初めての方におすすめのスタート。",
+    zh:"当日鲜鱼拼盘，第一次来从这一盘开始最合适。"}},
+{cat:"sashimi", k:"참치 사시미 대", p:65000, e:"Tuna Sashimi (Large)", ja:"まぐろ刺身（大）", c:"金枪鱼刺身 大"},
+{cat:"sashimi", k:"참치 사시미 소", p:50000, e:"Tuna Sashimi (Small)", ja:"まぐろ刺身（小）", c:"金枪鱼刺身 小"},
+{cat:"sashimi", k:"생연어 사시미", p:35000, e:"Fresh Salmon Sashimi", ja:"生サーモン刺身", c:"鲜三文鱼刺身"},
+{cat:"sashimi", k:"광어 사시미", p:35000, e:"Flatfish Sashimi", ja:"ひらめ刺身", c:"广鱼刺身"},
+{cat:"sashimi", k:"성게알(우니) 수입산", p:40000, e:"Sea Urchin (Imported)", ja:"うに（輸入物）", c:"进口海胆"},
+{cat:"sashimi", k:"제주돌문어 숙회", p:20000, e:"Jeju Stone Octopus, Parboiled", ja:"済州産テナガタコの湯引き", c:"济州石章鱼白灼"},
+{cat:"sashimi", k:"전복물회", p:23000, e:"Abalone Mulhoe (Cold Broth)", ja:"あわびの水刺身", c:"鲍鱼凉拌水生鱼片"},
+
+/* ---------- 2. 탕 · 나베류 (5) ---------- */
+{cat:"nabe", k:"백골뱅이탕", p:38000, e:"White Whelk Hot Pot", ja:"白巻貝の鍋", c:"济州白海螺汤", b:"star", img:"images/whelk-pot.webp",
+ d:{ko:"큼직한 백골뱅이에 딱새우·어묵꼬치를 넣고 자작하게 끓여 냅니다. 술 한잔에 가장 잘 맞는 겨울 메뉴.",
+    en:"Big white whelks simmered with sweet prawns and fish-cake skewers in a rich, shallow broth — our winter favourite with drinks.",
+    ja:"大ぶりの白巻貝に甘えび・練り物の串を加え、旨みの濃いスープで軽く煮込みました。冬に一番合うお酒の供。",
+    zh:"大颗白海螺与铁甲虾、鱼糕串一同炖煮，汤头浓郁，冬季下酒首选。"}},
+{cat:"nabe", k:"나가사끼짬뽕", p:23000, e:"Nagasaki Champon", ja:"長崎ちゃんぽん", c:"长崎海鲜猪骨面锅"},
+{cat:"nabe", k:"얼큰새우짬뽕", p:23000, e:"Spicy Prawn Champon", ja:"辛口えびちゃんぽん", c:"香辣鲜虾海鲜面锅"},
+{cat:"nabe", k:"해물카레나베", p:23000, e:"Seafood Curry Nabe", ja:"海鮮カレー鍋", c:"海鲜咖喱锅"},
+{cat:"nabe", k:"면추가", p:3000, e:"Extra Noodles", ja:"麺追加", c:"加面"},
+
+/* ---------- 3. 튀김 (3) ---------- */
+{cat:"fry", k:"닭가라아게", p:13000, e:"Japanese Fried Chicken", ja:"鶏の唐揚げ", c:"日式炸鸡块"},
+{cat:"fry", k:"모듬고로케", p:15000, e:"Assorted Croquettes", ja:"コロッケ盛り合わせ", c:"综合可乐饼"},
+{cat:"fry", k:"카키후라이", p:18000, e:"Fried Oysters", ja:"牡蠣フライ", c:"炸牡蛎"},
+
+/* ---------- 4. 야키토리 · 꼬치 (16) ---------- */
+{cat:"yakitori", k:"꼬치 5종", p:19000, e:"5 Skewers (Your Choice)", ja:"串焼き5本（お選びください）", c:"炭火烤串 5串自选", b:"star", img:"images/negima-skewer.webp",
+ d:{ko:"다리살·파닭·토마토삼겹 등 원하는 꼬치를 5개 골라 숯불에 바로 구워 냅니다.",
+    en:"Choose any five skewers — thigh, negima, tomato-wrapped pork and more, grilled over charcoal to order.",
+    ja:"もも・ねぎま・トマト巻きなどお好きな串を5本お選びください。炭火で焼き上げます。",
+    zh:"可任选5串（鸡腿肉、葱串、番茄卷等），炭火现烤。"}},
+{cat:"yakitori", k:"꼬지 랜덤 5종", p:19000, e:"Chef's Choice 5 Skewers", ja:"おまかせ串5本", c:"炭火烤串 随机5串"},
+{cat:"yakitori", k:"츠쿠네", p:4700, e:"Tsukune (Chicken Meatball)", ja:"つくね", c:"鸡肉丸串"},
+{cat:"yakitori", k:"날개", p:4700, e:"Chicken Wing", ja:"手羽先", c:"鸡翅串"},
+{cat:"yakitori", k:"다리살", p:3700, e:"Chicken Thigh", ja:"もも", c:"鸡腿肉"},
+{cat:"yakitori", k:"다리살파", p:3700, e:"Thigh with Leek (Negima)", ja:"ねぎま", c:"大葱鸡腿", img:"images/negima-skewer.webp"},
+{cat:"yakitori", k:"가슴살", p:3700, e:"Chicken Breast", ja:"むね", c:"鸡胸肉"},
+{cat:"yakitori", k:"목살", p:3700, e:"Chicken Neck", ja:"せせり", c:"鸡颈肉"},
+{cat:"yakitori", k:"무릎연골", p:3700, e:"Knee Cartilage", ja:"ひざ軟骨", c:"鸡软骨"},
+{cat:"yakitori", k:"아스파라삼겹", p:3700, e:"Asparagus & Pork Belly", ja:"アスパラベーコン", c:"培根芦笋"},
+{cat:"yakitori", k:"토마토삼겹", p:3700, e:"Tomato & Pork Belly", ja:"トマトベーコン巻き", c:"培根番茄", img:"images/tomato-skewer.webp"},
+{cat:"yakitori", k:"버섯삼겹", p:4200, e:"Enoki & Pork Belly", ja:"えのきベーコン巻き", c:"培根金针菇"},
+{cat:"yakitori", k:"가슴명란마요", p:4200, e:"Breast with Mentaiko Mayo", ja:"むね明太マヨ", c:"明太子蛋黄酱鸡胸", img:"images/mentaiko-mayo-skewer.webp"},
+{cat:"yakitori", k:"모래주머니", p:3200, e:"Gizzard", ja:"砂肝", c:"鸡胗"},
+{cat:"yakitori", k:"염통", p:3200, e:"Chicken Heart", ja:"はつ", c:"鸡心"},
+{cat:"yakitori", k:"대파구이", p:3000, e:"Grilled Leek", ja:"長ねぎ焼き", c:"烤大葱"},
+
+/* ---------- 5. 구이 · 일품요리 (11) ---------- */
+{cat:"grill", k:"한우육회", p:38000, e:"Hanwoo Beef Tartare", ja:"韓牛ユッケ", c:"韩牛生拌牛肉"},
+{cat:"grill", k:"한우 육회 물회", p:25000, e:"Hanwoo Tartare in Cold Broth", ja:"韓牛ユッケの水刺身", c:"韩牛生拌牛肉水拌"},
+{cat:"grill", k:"장어구이", p:38000, e:"Grilled Eel", ja:"うなぎの蒲焼き", c:"蒲烧鳗鱼"},
+{cat:"grill", k:"메로구이", p:29000, e:"Grilled Toothfish", ja:"銀ダラ焼き", c:"炭烤银鳕鱼", b:"best",
+ d:{ko:"두툼한 메로 살을 숯불에 천천히 구워 기름을 쫙 빼냈습니다. 겉은 바삭, 속은 촉촉합니다.",
+    en:"Thick-cut toothfish grilled slowly over charcoal until the fat renders — crisp outside, silky inside.",
+    ja:"厚切りの銀ダラを炭火でじっくり。外は香ばしく、中はふっくら。",
+    zh:"厚切银鳕鱼炭火慢烤，逼出油脂，外香脆内软嫩。"}},
+{cat:"grill", k:"왕새우 구이", p:23000, e:"Grilled King Prawns", ja:"大えびの塩焼き", c:"炭烤大虾"},
+{cat:"grill", k:"명란계란말이", p:20000, e:"Mentaiko Rolled Omelette", ja:"明太子入り卵焼き", c:"明太子厚蛋烧", b:"best", img:"images/mentaiko-omelette.webp",
+ d:{ko:"명란을 넣어 두툼하게 말아 낸 계란말이. 술이 저절로 넘어가는 단골 메뉴입니다.",
+    en:"Thick rolled omelette filled with mentaiko — a regulars' favourite that empties the glass.",
+    ja:"明太子を包んで厚く焼き上げた卵焼き。お酒が進む定番です。",
+    zh:"厚实蛋卷裹入明太子，是老客人必点的下酒菜。"}},
+{cat:"grill", k:"함박스테이크", p:18000, e:"Japanese Hamburger Steak", ja:"ハンバーグステーキ", c:"日式汉堡排"},
+{cat:"grill", k:"아구간 안키모", p:16000, e:"Monkfish Liver (Ankimo)", ja:"あん肝", c:"安康鱼肝", b:"best",
+ d:{ko:"아구의 간을 부드럽게 찐 안키모. 입안에서 사르르 풀리는 진한 맛입니다.",
+    en:"Steamed monkfish liver, silky and rich — it melts the moment it touches your tongue.",
+    ja:"あん肝の柔らか煮。口の中でとろける濃厚な旨み。",
+    zh:"清蒸安康鱼肝，入口即化，味道醇厚。"}},
+{cat:"grill", k:"명란 숯불구이", p:14000, e:"Charcoal-Grilled Mentaiko", ja:"明太子の炭火焼き", c:"炭烤明太子"},
+{cat:"grill", k:"시샤모 5마리", p:12000, e:"Grilled Shishamo (5 pcs)", ja:"ししゃも5本", c:"烤多春鱼 5条"},
+{cat:"grill", k:"타코와사비", p:12000, e:"Octopus with Wasabi", ja:"たこわさび", c:"芥末章鱼"},
+
+/* ---------- 6. 식사 · 스시 (2) ---------- */
+{cat:"meal", k:"토리 쇼유라멘", p:11000, e:"Chicken Soy Ramen", ja:"鶏醤油ラーメン", c:"鸡汤酱油拉面"},
+{cat:"meal", k:"오늘의 스시 5종", p:11000, e:"Today's Sushi (5 pcs)", ja:"本日の寿司5貫", c:"今日手握寿司 5贯"}
+];
+
+const UI = {
+  ko:{
+    tag:"제주 연동, 숯불과 사시미의 이자카야. 오늘 메뉴는 한국어로 보고, 직원에게 가리키며 주문하세요.",
+    sigT:"대표 메뉴", sigH:"사진으로 먼저",
+    star:"대표", best:"인기",
+    hours:"영업시간", hoursV:"화–토 18:00–01:30 · 일 18:00–00:30",
+    last:"라스트오더 00:30",
+    closed:"휴무", closedV:"매주 월요일",
+    addr:"주소", addrV:"제주시 은남2길 35 1층", addrS:"제주시 연동",
+    tel:"전화",
+    note:"<strong>알레르기 안내</strong> — 알레르기가 있으신 분은 주문 전에 직원에게 알려 주세요. 메뉴와 가격은 매장 사정에 따라 달라질 수 있습니다.",
+    point:"가격 단위는 원(₩)이며 부가세 포함입니다."
+  },
+  en:{
+    tag:"An izakaya in Jeju Yeondong — charcoal skewers, sashimi and good drinks. Point at any dish to order.",
+    sigT:"Signature", sigH:"Start here",
+    star:"Signature", best:"Popular",
+    hours:"Hours", hoursV:"Tue–Sat 18:00–01:30 · Sun 18:00–00:30",
+    last:"Last order 00:30",
+    closed:"Closed", closedV:"Every Monday",
+    addr:"Address", addrV:"1F, 35 Eunnam 2-gil, Jeju-si", addrS:"Yeondong, Jeju",
+    tel:"Phone",
+    note:"<strong>Allergies</strong> — please tell our staff about any allergies before you order. Menu items and prices may change.",
+    point:"Prices are in Korean won (₩) and include VAT."
+  },
+  ja:{
+    tag:"済州・蓮洞の居酒屋。炭火の串焼きと鮮魚、お酒とともに。気になる料理を指さしてご注文ください。",
+    sigT:"おすすめ", sigH:"まずはこちら",
+    star:"名物", best:"人気",
+    hours:"営業時間", hoursV:"火〜土 18:00〜01:30・日 18:00〜00:30",
+    last:"ラストオーダー 00:30",
+    closed:"定休日", closedV:"毎週月曜日",
+    addr:"住所", addrV:"済州市 銀南2キル 35 1階", addrS:"済州市 蓮洞",
+    tel:"電話",
+    note:"<strong>アレルギー</strong> — アレルギーのある方はご注文前にスタッフへお申し付けください。メニュー・価格は変更になる場合があります。",
+    point:"価格は韓国ウォン（₩）表示、VAT込みです。"
+  },
+  zh:{
+    tag:"济州莲洞居酒屋——炭火串烧、生鱼片与美酒。点单时可直接指菜单给店员看。",
+    sigT:"招牌推荐", sigH:"先看看这些",
+    star:"招牌", best:"人气",
+    hours:"营业时间", hoursV:"周二～周六 18:00–01:30 · 周日 18:00–00:30",
+    last:"最后点单 00:30",
+    closed:"休息日", closedV:"每周一",
+    addr:"地址", addrV:"济州市 莲洞 银南2街 35 1楼", addrS:"济州市 莲洞",
+    tel:"电话",
+    note:"<strong>过敏提示</strong> — 如有过敏，请在下单前告知店员。菜单与价格可能因店内情况调整。",
+    point:"价格为韩元（₩），已含增值税。"
+  }
+};
+
+/* ---------------- helpers ---------------- */
+const won = n => "₩" + n.toLocaleString("en-US");
+const LANG_KEY = "maido-lang";
+const SUPPORTED = ["ko","en","ja","zh"];
+
+function detectLang(){
+  const saved = localStorage.getItem(LANG_KEY);
+  if(saved && SUPPORTED.includes(saved)) return saved;
+  const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+  for(const raw of list){
+    const l = String(raw).toLowerCase();
+    if(l.startsWith("ja")) return "ja";
+    if(l.startsWith("zh")) return "zh";
+    if(l.startsWith("en")) return "en";
+    if(l.startsWith("ko")) return "ko";
+  }
+  return "ko";
+}
+
+function nameOf(it, lang){
+  if(lang==="ko") return it.k;
+  if(lang==="en") return it.e;
+  if(lang==="ja") return it.ja;
+  return it.c;
+}
+function catName(cat, lang){
+  return lang==="ko" ? cat.ko : lang==="en" ? cat.en : lang==="ja" ? cat.ja : cat.zh;
+}
+
+/* ---------------- render ---------------- */
+function render(lang){
+  const t = UI[lang];
+  document.documentElement.lang = lang;
+  document.getElementById("tagline").textContent = t.tag;
+  document.getElementById("sigTitle").textContent = t.sigT;
+  document.getElementById("sigHint").textContent = t.sigH;
+  document.getElementById("visitTitle").textContent = lang==="ko" ? "매장 안내" : lang==="en" ? "Visit us" : lang==="ja" ? "店舗案内" : "店铺信息";
+  document.getElementById("dtHours").textContent = t.hours;
+  document.getElementById("ddHours").innerHTML = t.hoursV + '<span class="sm">' + t.last + '</span>';
+  document.getElementById("dtClosed").textContent = t.closed;
+  document.getElementById("ddClosed").textContent = t.closedV;
+  document.getElementById("dtAddr").textContent = t.addr;
+  document.getElementById("ddAddr").innerHTML = t.addrV + '<span class="sm">' + t.addrS + '</span>';
+  document.getElementById("dtTel").textContent = t.tel;
+  document.getElementById("ddTel").innerHTML = '<a href="tel:+82647477972">064-747-7972</a>';
+  document.getElementById("note").innerHTML = t.note;
+  document.getElementById("point").textContent = t.point;
+
+  document.querySelectorAll(".langs button").forEach(b=>{
+    b.setAttribute("aria-pressed", b.dataset.lang === lang ? "true" : "false");
+  });
+
+  /* signature rail */
+  const rail = document.getElementById("rail");
+  rail.innerHTML = ITEMS.filter(i=>i.b).map(i=>{
+    const badge = i.b==="star"
+      ? '<span class="badge star">★ '+t.star+'</span>'
+      : '<span class="badge best">'+t.best+'</span>';
+    return `<article class="card">
+      <div class="ph">${badge}<img src="${i.img}" alt="${i.k}" loading="lazy" width="800" height="600"></div>
+      <div class="body">
+        <div class="nm">${nameOf(i,lang)}</div>
+        ${lang==="ko" ? "" : `<div class="kr">${i.k}</div>`}
+        <div class="pr">${won(i.p)}</div>
+        <div class="ds">${i.d[lang]}</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  /* chips */
+  const chips = document.getElementById("chips");
+  chips.innerHTML = CATS.map(c=>`<a href="#${c.id}" data-cat="${c.id}">${catName(c,lang)}</a>`).join("");
+
+  /* sections */
+  const menu = document.getElementById("menu");
+  menu.innerHTML = CATS.map(c=>{
+    const list = ITEMS.filter(i=>i.cat===c.id).map(i=>{
+      const badge = i.b==="star"
+        ? '<span class="badge star">★ '+t.star+'</span>'
+        : i.b==="best" ? '<span class="badge best">'+t.best+'</span>' : "";
+      const thumb = i.img ? `<img class="thumb" src="${i.img}" alt="" loading="lazy" width="52" height="52">` : "";
+      const desc = i.d ? `<div class="item-desc">${i.d[lang]}</div>` : "";
+      return `<li class="${i.img?'has-thumb':''}">
+        <div class="item-main">
+          <div class="item-name">${nameOf(i,lang)}${badge}</div>
+          ${lang==="ko" ? "" : `<div class="item-kr">${i.k}</div>`}
+          ${desc}
+        </div>
+        <div class="price"><small>₩</small>${i.p.toLocaleString("en-US")}</div>
+        ${thumb}
+      </li>`;
+    }).join("");
+    return `<section class="cat" id="${c.id}">
+      <div class="cat-head">
+        <h3>${catName(c,lang)}</h3>
+        <div class="k">${c.ko}<span class="n">${String(ITEMS.filter(i=>i.cat===c.id).length).padStart(2,"0")}</span></div>
+      </div>
+      <div class="divider"></div>
+      <ul class="items">${list}</ul>
+    </section>`;
+  }).join("");
+
+  document.getElementById("brandKr").textContent = lang==="ja" ? "まいど" : lang==="zh" ? "每度" : "마이도";
+  document.getElementById("heroSub").textContent = lang==="ko" ? "마이도 · まいど · 每度" : "마이도 · まいど · 每度";
+  observeChips();
+}
+
+/* ---------------- chips active state ---------------- */
+let io;
+function observeChips(){
+  const links = [...document.querySelectorAll("#chips a")];
+  const secs = [...document.querySelectorAll("section.cat")];
+  if(io) io.disconnect();
+  if(!("IntersectionObserver" in window)) return;
+  io = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        links.forEach(a=>a.classList.toggle("on", a.dataset.cat === e.target.id));
+      }
+    });
+  }, {rootMargin:"-46% 0px -46% 0px", threshold:0});
+  secs.forEach(s=>io.observe(s));
+}
+
+/* ---------------- boot ---------------- */
+document.querySelectorAll(".langs button").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    const l = b.dataset.lang;
+    try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+    render(l);
+    window.scrollTo({top:0, behavior:"smooth"});
+  });
+});
+render(detectLang());
+</script>
+</body>
+</html>
