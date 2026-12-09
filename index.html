@@ -542,7 +542,7 @@ function render(lang){
 
   /* signature rail */
   const rail = document.getElementById("rail");
-  rail.innerHTML = ITEMS.filter(i=>i.b).map(i=>{
+  rail.innerHTML = ITEMS.filter(i=>i.b && i.img).map(i=>{
     const badge = i.b==="star"
       ? '<span class="badge star">★ '+t.star+'</span>'
       : '<span class="badge best">'+t.best+'</span>';
